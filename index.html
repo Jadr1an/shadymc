@@ -1638,7 +1638,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       position: absolute;
       top: 14px;
       right: 14px;
-      z-index: 800;
+      z-index: 650;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(0, 0, 0, 0.08);
@@ -1668,7 +1668,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       position: absolute;
       right: 14px;
       bottom: 24px;
-      z-index: 800;
+      z-index: 650;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1806,6 +1806,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       }
       .map-legend { display: none; }
       .leaflet-top.leaflet-left { top: 112px; }
+      .leaflet-bottom.leaflet-right { bottom: 76px; }
 
       /* 顶部悬浮搜索 + 口碑快选胶囊 */
       .mobile-top-bar {
@@ -1873,10 +1874,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       }
       .m-quick-chips::-webkit-scrollbar { display: none; }
       .m-quick-chips .chip {
-        background: rgba(255, 255, 255, 0.95);
         box-shadow: var(--shadow-sm);
-        border-color: rgba(0, 0, 0, 0.06);
         padding: 5px 10px;
+      }
+      .m-quick-chips .chip:not(.active):not(.active-t3):not(.active-t2):not(.active-t1) {
+        background: rgba(255, 255, 255, 0.95);
+        border-color: rgba(0, 0, 0, 0.06);
       }
 
       /* 手机端筛选弹层 */
