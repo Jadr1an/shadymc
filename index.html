@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="影曼美食地图" />
-  <title>美食探店地图（个人导览版）</title>
+  <meta name="apple-mobile-web-app-title" content="美食探店地图" />
+  <title>美食探店地图</title>
   <style>
 /* required styles */
 
@@ -1339,112 +1339,74 @@ svg.leaflet-image-layer.leaflet-interactive path {
       --text: #1f2329;
       --muted: #646a73;
       --border: #e5e6eb;
-      --brand: #d9534f;
-      --brand-soft: #fff2f0;
+      --t3: #e53935;
+      --t3-soft: #fff1f0;
+      --t2: #f59e0b;
+      --t2-soft: #fffbeb;
+      --t1: #94a3b8;
+      --t1-soft: #f1f5f9;
       --amap: #1677ff;
       --tag-bg: #fff7e6;
       --tag-text: #d46b08;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
                    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       color: var(--text);
       background: var(--bg);
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
+      height: 100%;
+      width: 100%;
       overflow: hidden;
     }
+
+    /* ========== 桌面端默认双栏布局 ========== */
+    .app-shell {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+    }
     .sidebar {
-      width: 420px;
-      min-width: 340px;
-      max-width: 450px;
+      width: 410px;
+      min-width: 350px;
+      max-width: 440px;
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      z-index: 1000;
+      z-index: 900;
       box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
-      transition: height 0.25s ease;
     }
+    .sheet-handle-bar { display: none; }
     .sidebar-header {
       padding: 14px 15px 11px;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(135deg, #fff9f8 0%, #ffffff 100%);
+      background: linear-gradient(135deg, #fffafa 0%, #ffffff 100%);
     }
     .title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
       gap: 8px;
     }
     .title-row h1 {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #1a1a1a;
     }
     .count-badge {
       font-size: 12px;
       font-weight: 600;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 3px 10px;
+      color: var(--t3);
+      background: var(--t3-soft);
+      padding: 2.5px 9px;
       border-radius: 999px;
       white-space: nowrap;
-    }
-    .toolbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 9px;
-      flex-wrap: wrap;
-    }
-    .locate-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #bae0ff;
-      background: #e6f4ff;
-      color: #0958d9;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .locate-btn:hover, .locate-btn.active {
-      background: var(--amap);
-      color: #fff;
-      border-color: var(--amap);
-    }
-    .view-links {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .view-link {
-      border: none;
-      background: none;
-      color: var(--amap);
-      font-size: 12px;
-      cursor: pointer;
-      padding: 2px 0;
-    }
-    .view-link:hover { text-decoration: underline; }
-    .mobile-toggle-btn {
-      display: none;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      cursor: pointer;
     }
     .search-box {
       position: relative;
@@ -1454,15 +1416,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
       width: 100%;
       padding: 8.5px 32px 8.5px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13.5px;
       outline: none;
       background: #fafafa;
     }
     .search-box input:focus {
-      border-color: var(--brand);
+      border-color: var(--t3);
       background: #fff;
-      box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.12);
+      box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.10);
     }
     .clear-btn {
       position: absolute;
@@ -1475,46 +1437,82 @@ svg.leaflet-image-layer.leaflet-interactive path {
       cursor: pointer;
       font-size: 16px;
       display: none;
-      padding: 2px 5px;
+      padding: 2px 6px;
     }
+    .tier-chips {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tier-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4.5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #444;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .chip.active {
+      background: #1f2329;
+      color: #fff;
+      border-color: #1f2329;
+    }
+    .chip.active-t3 { background: var(--t3); color: #fff; border-color: var(--t3); }
+    .chip.active-t2 { background: var(--t2); color: #fff; border-color: var(--t2); }
+    .chip.active-t1 { background: #64748b; color: #fff; border-color: #64748b; }
+    .chip.active-t3 .dot, .chip.active-t2 .dot, .chip.active-t1 .dot { background: #fff !important; }
+
     .filters-row {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 7px;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 6px;
     }
     .filters-row select {
       width: 100%;
-      padding: 7px 8px;
+      padding: 6.5px 6px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text);
       background: #fff;
       outline: none;
       cursor: pointer;
     }
     .reset-btn {
-      padding: 7px 11px;
+      padding: 6.5px 9px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .reset-btn:hover {
-      border-color: var(--brand);
-      color: var(--brand);
-      background: var(--brand-soft);
-    }
+    .reset-btn:hover { border-color: var(--t3); color: var(--t3); }
+
     .shop-list {
       flex: 1;
       overflow-y: auto;
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       background: #f8f9fb;
       -webkit-overflow-scrolling: touch;
     }
@@ -1526,22 +1524,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
       border-top: 1px solid var(--border);
       background: #fff;
     }
+
+    /* 餐厅卡片 */
     .shop-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 13px;
+      padding: 11px 12px;
       cursor: pointer;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .shop-card:hover {
-      border-color: #f0a8a5;
+      border-color: #cbd5e1;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     }
     .shop-card.active {
-      border-color: var(--brand);
+      border-color: var(--t3);
       background: #fffdfd;
-      box-shadow: 0 4px 14px rgba(217, 83, 79, 0.14);
+      box-shadow: 0 4px 14px rgba(229, 57, 53, 0.13);
     }
     .card-top {
       display: flex;
@@ -1555,28 +1555,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
       font-weight: 600;
       color: #1a1a1a;
       line-height: 1.35;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
-    .card-idx {
-      display: inline-block;
-      min-width: 22px;
-      height: 19px;
-      line-height: 19px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--brand);
-      color: #fff;
-      border-radius: 4px;
-      margin-right: 6px;
-      padding: 0 5px;
+    .tier-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
+    .tier-dot.t3 { background: var(--t3); box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.15); }
+    .tier-dot.t2 { background: var(--t2); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16); }
+    .tier-dot.t1 { background: var(--t1); }
     .badges {
       display: flex;
       gap: 4px;
       flex-shrink: 0;
       align-items: center;
     }
-    .badge-dist, .badge-cat, .badge-km {
+    .badge-dist, .badge-cat, .badge-km, .badge-tier {
       font-size: 11px;
       padding: 2px 6px;
       border-radius: 4px;
@@ -1587,6 +1585,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .badge-dist.out { background: #f9f0ff; color: #722ed1; }
     .badge-cat { background: #f6ffed; color: #389e0d; }
     .badge-km { background: #e6f4ff; color: #0958d9; font-weight: 600; }
+    .badge-tier.t3 { background: var(--t3-soft); color: #cf1322; font-weight: 600; }
+    .badge-tier.t2 { background: var(--t2-soft); color: #b45309; font-weight: 600; }
+    .badge-tier.t1 { background: var(--t1-soft); color: #475569; }
     .card-addr {
       font-size: 12px;
       color: var(--muted);
@@ -1597,12 +1598,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
       font-size: 12.5px;
       color: #333;
       background: #fafafa;
-      border-left: 3px solid #f0b4b2;
+      border-left: 3px solid #e2e8f0;
       padding: 5px 8px;
       border-radius: 0 5px 5px 0;
       margin-bottom: 6px;
       line-height: 1.45;
     }
+    .card-summary.t3 { border-left-color: #fca5a5; background: #fffafa; }
+    .card-summary.t2 { border-left-color: #fcd34d; background: #fffdf5; }
     .dish-tags {
       display: flex;
       flex-wrap: wrap;
@@ -1615,37 +1618,96 @@ svg.leaflet-image-layer.leaflet-interactive path {
       padding: 1.5px 6px;
       border-radius: 4px;
     }
-    .empty-tip {
+    .empty-tip, .load-more-tip {
       text-align: center;
       color: var(--muted);
-      padding: 40px 16px;
-      font-size: 13px;
+      padding: 18px 12px;
+      font-size: 12.5px;
     }
-    #map { flex: 1; height: 100%; }
-    .custom-pin {
+
+    /* 地图与悬浮控件 */
+    .map-wrap {
+      flex: 1;
+      position: relative;
+      height: 100%;
+      width: 100%;
+    }
+    #map { width: 100%; height: 100%; }
+
+    .map-legend {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+      font-size: 12px;
+      color: #333;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .fab-group {
+      position: absolute;
+      right: 14px;
+      bottom: 24px;
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fab-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-sm);
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50% 50% 50% 0;
-      background: var(--brand);
-      color: #fff;
-      font-weight: 700;
-      font-size: 11px;
-      transform: rotate(-45deg);
-      border: 2px solid #fff;
-      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      color: #1f2329;
+      transition: transform 0.12s, background 0.15s;
     }
-    .custom-pin span { transform: rotate(45deg); }
+    .fab-btn:active { transform: scale(0.94); }
+    .fab-btn.active { background: var(--amap); color: #fff; border-color: var(--amap); }
+
+    /* 手机端悬浮顶部搜索栏（桌面端隐藏） */
+    .mobile-top-bar { display: none; }
+    .mobile-filter-panel { display: none; }
+
+    /* 手机端底部详情抽屉（桌面端不用，桌面端走 Leaflet Popup） */
+    .mobile-detail-card { display: none; }
+
     .me-dot {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #1677ff;
       border: 3px solid #fff;
       box-shadow: 0 0 0 6px rgba(22, 119, 255, 0.25);
     }
+
+    /* 弹窗与详情通用样式 */
     .leaflet-popup-content-wrapper {
       border-radius: 12px;
       box-shadow: var(--shadow);
@@ -1662,6 +1724,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       font-weight: 700;
       color: #1a1a1a;
       margin-bottom: 5px;
+      padding-right: 22px;
     }
     .popup-meta {
       display: flex;
@@ -1715,9 +1778,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 10px;
-      border-radius: 7px;
-      font-size: 12.5px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none !important;
     }
@@ -1731,61 +1794,360 @@ svg.leaflet-image-layer.leaflet-interactive path {
       color: #ffffff !important;
     }
 
+    /* ========== 手机端方案 1：全屏地图 + 顶部悬浮搜索 + 三段式底部抽屉 + 原生底栏详情卡 ========== */
     @media (max-width: 768px) {
-      body { flex-direction: column-reverse; }
+      .app-shell { display: block; }
+      .map-wrap {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+      .map-legend { display: none; }
+      .leaflet-top.leaflet-left { top: 112px; }
+
+      /* 顶部悬浮搜索 + 口碑快选胶囊 */
+      .mobile-top-bar {
+        display: block;
+        position: fixed;
+        top: max(10px, env(safe-area-inset-top));
+        left: 12px;
+        right: 12px;
+        z-index: 1100;
+        pointer-events: none;
+      }
+      .m-search-pill {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border-radius: 12px;
+        padding: 5px 8px 5px 12px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .m-search-pill input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 14px;
+        color: var(--text);
+        padding: 5px 0;
+      }
+      .m-clear-btn {
+        border: none;
+        background: none;
+        color: #999;
+        font-size: 18px;
+        padding: 0 4px;
+        display: none;
+      }
+      .m-filter-btn {
+        border: none;
+        background: #f2f4f7;
+        color: #1f2329;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 8px;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .m-filter-btn.has-filter {
+        background: var(--t3-soft);
+        color: var(--t3);
+      }
+      .m-quick-chips {
+        pointer-events: auto;
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .m-quick-chips::-webkit-scrollbar { display: none; }
+      .m-quick-chips .chip {
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: var(--shadow-sm);
+        border-color: rgba(0, 0, 0, 0.06);
+        padding: 5px 10px;
+      }
+
+      /* 手机端筛选弹层 */
+      .mobile-filter-panel {
+        position: fixed;
+        top: calc(max(10px, env(safe-area-inset-top)) + 54px);
+        left: 12px;
+        right: 12px;
+        z-index: 1150;
+        background: #fff;
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+      }
+      .mobile-filter-panel.open { display: block; }
+      .m-filter-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .m-filter-label {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-bottom: 4px;
+        display: block;
+      }
+      .mobile-filter-panel select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 13px;
+        background: #fafafa;
+      }
+      .m-filter-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .m-btn-secondary {
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #fff;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .m-btn-primary {
+        padding: 7px 16px;
+        border-radius: 8px;
+        border: none;
+        background: #1f2329;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* 右下角悬浮定位按钮 */
+      .fab-group {
+        right: 12px;
+        bottom: 92px;
+        transition: bottom 0.25s ease;
+      }
+      .fab-group.sheet-half { bottom: calc(46dvh + 14px); }
+      .fab-group.sheet-full { display: none; }
+
+      /* 底部三段式抽屉 */
       .sidebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 46dvh;
+        height: 76px;
         border-right: none;
-        border-top: 1px solid var(--border);
-        border-radius: 14px 14px 0 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.10);
+        z-index: 1000;
+        transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .sidebar.collapsed { height: 148px; }
-      .sidebar.expanded { height: 74dvh; }
-      #map { flex: 1; height: auto; }
-      .mobile-toggle-btn { display: inline-block; }
+      .sidebar.m-collapsed { height: 74px; }
+      .sidebar.m-half { height: 46dvh; }
+      .sidebar.m-full { height: 84dvh; }
+      .sidebar-header { display: none; }
       .sidebar-footer { display: none; }
+
+      .sheet-handle-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 16px 10px;
+        background: #fff;
+        border-radius: 16px 16px 0 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        user-select: none;
+        touch-action: none;
+      }
+      .sheet-pill {
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: #cbd5e1;
+        margin-bottom: 8px;
+      }
+      .sheet-summary-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #1f2329;
+      }
+      .sheet-hint {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--amap);
+      }
+
+      /* 手机端底部店铺详情卡（点击标点弹出） */
+      .mobile-detail-card {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        z-index: 1200;
+        background: #fff;
+        border-radius: 16px;
+        padding: 15px 16px 14px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.20);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        max-height: 68dvh;
+        overflow-y: auto;
+      }
+      .mobile-detail-card.open { display: block; }
+      .detail-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: none;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="title-row">
-        <h1>🍜 影曼探店美食地图</h1>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <span class="count-badge" id="countBadge">0 / 0 家</span>
-          <button class="mobile-toggle-btn" id="mobileToggleBtn">收起列表</button>
-        </div>
+  <div class="app-shell">
+    <!-- 手机端顶部悬浮搜索与口碑快选 -->
+    <div class="mobile-top-bar">
+      <div class="m-search-pill">
+        <span style="font-size:15px;">🔍</span>
+        <input type="text" id="mSearchInput" placeholder="搜店名、菜名、路名..." />
+        <button class="m-clear-btn" id="mClearBtn">×</button>
+        <button class="m-filter-btn" id="mFilterToggleBtn">筛选</button>
       </div>
-      <div class="toolbar-row">
-        <button class="locate-btn" id="locateBtn" title="获取当前手机/电脑位置并按距离排序">📍 离我最近</button>
-        <div class="view-links">
-          <button class="view-link" id="focusShanghaiBtn">聚焦上海</button>
-          <button class="view-link" id="focusAllBtn">全国视野</button>
-        </div>
-      </div>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="搜店名、推荐菜、路名、评价..." />
-        <button class="clear-btn" id="clearSearchBtn" title="清空">×</button>
-      </div>
-      <div class="filters-row">
-        <select id="districtSelect">
-          <option value="">全部地区</option>
-        </select>
-        <select id="categorySelect">
-          <option value="">全部品类</option>
-        </select>
-        <button class="reset-btn" id="resetBtn">重置</button>
+      <div class="m-quick-chips" id="mTierChips">
+        <button class="chip active" data-tier="all">全部</button>
+        <button class="chip" data-tier="3"><span class="dot" style="background:var(--t3)"></span>必吃推荐</button>
+        <button class="chip" data-tier="2"><span class="dot" style="background:var(--t2)"></span>值得一试</button>
+        <button class="chip" data-tier="1"><span class="dot" style="background:var(--t1)"></span>褒贬/慎点</button>
       </div>
     </div>
-    <div class="shop-list" id="shopList"></div>
-    <div class="sidebar-footer">个人美食导览 · 原创图文版权归公众号「影曼自留地」所有</div>
-  </aside>
 
-  <main id="map"></main>
+    <!-- 手机端筛选弹层 -->
+    <div class="mobile-filter-panel" id="mFilterPanel">
+      <div class="m-filter-grid">
+        <div>
+          <label class="m-filter-label">行政区 / 城市</label>
+          <select id="mDistrictSelect"><option value="">全部地区</option></select>
+        </div>
+        <div>
+          <label class="m-filter-label">美食品类</label>
+          <select id="mCategorySelect"><option value="">全部品类</option></select>
+        </div>
+      </div>
+      <div>
+        <label class="m-filter-label">排序方式</label>
+        <select id="mSortSelect">
+          <option value="rating">按口碑优先（必吃在前）</option>
+          <option value="newest">按发布时间（最新在前）</option>
+          <option value="distance">按距离最近（需定位）</option>
+        </select>
+      </div>
+      <div class="m-filter-actions">
+        <button class="m-btn-secondary" id="mResetBtn">重置筛选</button>
+        <button class="m-btn-primary" id="mCloseFilterBtn">完成</button>
+      </div>
+    </div>
+
+    <!-- 桌面端左侧栏 / 手机端底部三段式抽屉 -->
+    <aside class="sidebar m-collapsed" id="sidebar">
+      <div class="sheet-handle-bar" id="sheetHandle">
+        <div class="sheet-pill"></div>
+        <div class="sheet-summary-row">
+          <span id="mSheetCount">共 0 家美食探店</span>
+          <span class="sheet-hint" id="mSheetHint">上滑 / 点击展开列表 ▲</span>
+        </div>
+      </div>
+
+      <div class="sidebar-header">
+        <div class="title-row">
+          <h1>🍜 美食探店地图</h1>
+          <span class="count-badge" id="countBadge">0 / 0 家</span>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="搜店名、推荐菜、路名、评价..." />
+          <button class="clear-btn" id="clearSearchBtn" title="清空">×</button>
+        </div>
+        <div class="tier-chips" id="dTierChips">
+          <button class="chip active" data-tier="all">全部</button>
+          <button class="chip" data-tier="3"><span class="dot" style="background:var(--t3)"></span>必吃推荐</button>
+          <button class="chip" data-tier="2"><span class="dot" style="background:var(--t2)"></span>值得一试</button>
+          <button class="chip" data-tier="1"><span class="dot" style="background:var(--t1)"></span>褒贬/慎点</button>
+        </div>
+        <div class="filters-row">
+          <select id="districtSelect"><option value="">全部地区</option></select>
+          <select id="categorySelect"><option value="">全部品类</option></select>
+          <select id="sortSelect">
+            <option value="rating">口碑优先</option>
+            <option value="newest">最新探店</option>
+            <option value="distance">离我最近</option>
+          </select>
+          <button class="reset-btn" id="resetBtn">重置</button>
+        </div>
+      </div>
+
+      <div class="shop-list" id="shopList"></div>
+      <div class="sidebar-footer">个人美食导览 · 原创图文版权归公众号「影曼自留地」所有</div>
+    </aside>
+
+    <!-- 全屏地图区域 -->
+    <div class="map-wrap">
+      <div id="map"></div>
+
+      <!-- 桌面端右上角口碑颜色图例 -->
+      <div class="map-legend" id="mapLegend">
+        <span class="legend-item" data-tier="3"><span class="legend-dot" style="background:var(--t3)"></span>必吃推荐</span>
+        <span class="legend-item" data-tier="2"><span class="legend-dot" style="background:var(--t2)"></span>值得一试</span>
+        <span class="legend-item" data-tier="1"><span class="legend-dot" style="background:var(--t1)"></span>褒贬/慎点</span>
+      </div>
+
+      <!-- 右下角原生风悬浮按钮 -->
+      <div class="fab-group" id="fabGroup">
+        <button class="fab-btn" id="locateFab" title="定位并按距离排序">📍</button>
+        <button class="fab-btn" id="shanghaiFab" title="聚焦上海视野">🎯</button>
+        <button class="fab-btn" id="allChinaFab" title="全国视野（含外地）">🌏</button>
+      </div>
+    </div>
+
+    <!-- 手机端底部店铺详情卡片 -->
+    <div class="mobile-detail-card" id="mobileDetailCard">
+      <button class="detail-close-btn" id="detailCloseBtn">×</button>
+      <div id="mobileDetailBody"></div>
+    </div>
+  </div>
 
   <script>
 /* @preserve
@@ -1821,7 +2183,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GKJ1ZCDP",
     "poi_name": "The Pho Store(西康路)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 7
+    "poi_distance": 7,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 2,
@@ -1845,7 +2209,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001557ESR",
     "poi_name": "兰州拉面(淞滨支路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 83
+    "poi_distance": 83,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 3,
@@ -1871,7 +2237,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KUV6ME84",
     "poi_name": "三林塘馄饨店(衡水路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 4,
@@ -1897,7 +2265,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIQ71JM",
     "poi_name": "老北京羊蝎子",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 1
+    "poi_distance": 1,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 5,
@@ -1923,7 +2293,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L2AH25TP",
     "poi_name": "鲁味小馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 6,
@@ -1948,7 +2320,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHPPCD2",
     "poi_name": "泰兴桥理发店",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 16
+    "poi_distance": 16,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 7,
@@ -1973,7 +2347,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFI2WKXE",
     "poi_name": "王小姐私厨工作室(安龙路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 8,
@@ -2000,7 +2376,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155F95W",
     "poi_name": "莹楼馆(临汾路)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 9,
@@ -2025,7 +2403,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFLJWEB",
     "poi_name": "星火私房菜(可乐路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 10,
@@ -2050,7 +2430,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KG7YZPYK",
     "poi_name": "喜冬馄饨(共康五村东区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 11,
@@ -2074,7 +2456,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KU5DNTMF",
     "poi_name": "合兴馆",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 12,
@@ -2102,7 +2486,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KRRRVTXV",
     "poi_name": "福桂粉庄",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 13,
@@ -2129,7 +2515,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIROG68",
     "poi_name": "潮州成·潮汕饮食店(广中路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 2
+    "poi_distance": 2,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 14,
@@ -2155,7 +2543,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156YH1E",
     "poi_name": "老上海面馆(淞良路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 4
+    "poi_distance": 4,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 15,
@@ -2183,7 +2573,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156N3V3",
     "poi_name": "福星饭店(长发路)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 16,
@@ -2212,7 +2604,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFK4VH1X",
     "poi_name": "德焙面包",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 17,
@@ -2239,7 +2633,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0H67A22JY",
     "poi_name": "妈妈家 本帮菜(总店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 3
+    "poi_distance": 3,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 18,
@@ -2266,7 +2662,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KUHLE2ZJ",
     "poi_name": "卤小鸭·衢州鸭头",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 19,
@@ -2295,7 +2693,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KR4D7XMS",
     "poi_name": "吴淞老街砂锅馄饨(长江路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 20,
@@ -2319,7 +2719,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JKMKK5BQ",
     "poi_name": "台州老面馆·台州小炒·海鲜(同济支路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 298
+    "poi_distance": 298,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 21,
@@ -2345,7 +2747,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFL4OCGW",
     "poi_name": "兴旺小厨私房菜(镇新路店)(暂停营业)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 22,
@@ -2372,7 +2776,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JGZAB2AR",
     "poi_name": "和膳面家",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 23,
@@ -2396,7 +2802,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K2HBI9V7",
     "poi_name": "林江竹院",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 24,
@@ -2421,7 +2829,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GUO9677O",
     "poi_name": "本真羊汤馆(杨行店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 69
+    "poi_distance": 69,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 25,
@@ -2448,7 +2858,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1TOIP9D",
     "poi_name": "老八样面馆(北康路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 1013
+    "poi_distance": 1013,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 26,
@@ -2477,7 +2889,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K2M9VEHA",
     "poi_name": "重庆小面(梅林路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 35
+    "poi_distance": 35,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 27,
@@ -2503,7 +2917,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MG0CH44C",
     "poi_name": "李记广东石磨肠粉",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 28,
@@ -2529,7 +2945,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKY8GFG",
     "poi_name": "双和饭店(松兰路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 29,
@@ -2554,7 +2972,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IG9ZBEOJ",
     "poi_name": "良好阁汤包·锅贴(吴淞利民生活广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 30,
@@ -2580,7 +3000,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M62UWTDW",
     "poi_name": "SHE芳香世家皮肤管理中心(三泉路店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 14
+    "poi_distance": 14,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 31,
@@ -2609,7 +3031,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIP7CC9",
     "poi_name": "老程面馆(共康六村第二居民区南区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 32,
@@ -2634,7 +3058,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IAVZFC94",
     "poi_name": "正宗淮南牛肉汤(通河路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 2
+    "poi_distance": 2,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 33,
@@ -2660,7 +3086,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFF3SML0",
     "poi_name": "元本面(淞兴西路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 34,
@@ -2687,7 +3115,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LDML0S8H",
     "poi_name": "老妈妈手擀面(杨鑫路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 35,
@@ -2713,7 +3143,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HG1CT7OH",
     "poi_name": "天鹅饺子馆(松兰路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 36,
@@ -2740,7 +3172,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001573OYZ",
     "poi_name": "鸿瑞兴面馆(永清店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 49
+    "poi_distance": 49,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 37,
@@ -2766,7 +3200,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0G2NU438N",
     "poi_name": "沛县饭店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 38,
@@ -2792,7 +3228,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KKOP0NG5",
     "poi_name": "东正麺馆(金泽元·拾光里店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 42
+    "poi_distance": 42,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 39,
@@ -2817,7 +3255,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K6ODP7SM",
     "poi_name": "湘鄂小炒(松兰路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 40,
@@ -2844,7 +3284,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGDMHKQ",
     "poi_name": "孙记面馆(永清路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 41,
@@ -2870,7 +3312,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LDC7VXQ8",
     "poi_name": "崇明馄饨(虎林路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 42,
@@ -2897,7 +3341,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0J2XUPIU6",
     "poi_name": "云宾饭店·36年老店(外滩店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 43,
@@ -2924,7 +3370,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B023E036Y1",
     "poi_name": "仁和饭店(咏归路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 44,
@@ -2951,7 +3399,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B023E0XVFK",
     "poi_name": "红灯笼龙凤饭店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 45,
@@ -2978,7 +3428,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B023E05FF5",
     "poi_name": "富浩饭店(解放南路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 46,
@@ -3005,7 +3457,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K6NA4R8D",
     "poi_name": "巫山烤全鱼(禄德嘉苑店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 47,
@@ -3031,7 +3485,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFK8ZPUF",
     "poi_name": "徐州水煎包(淞兴西路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 48,
@@ -3056,7 +3512,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0J0RCMYV6",
     "poi_name": "兰州牛肉面(同济路60弄小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 31
+    "poi_distance": 31,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 49,
@@ -3080,7 +3538,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LKNLRCU6",
     "poi_name": "江西小炒(宝山店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 50,
@@ -3107,7 +3567,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFF00LT2",
     "poi_name": "宁夏马记彭浦清真饭店(彭浦新村)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 9
+    "poi_distance": 9,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 51,
@@ -3134,7 +3596,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M6U7R925",
     "poi_name": "LaksaDad东南亚餐厅(高逸路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 52,
@@ -3161,7 +3625,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156Y4J9",
     "poi_name": "农家菜老大(松江店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 53,
@@ -3188,7 +3654,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIP7CC9",
     "poi_name": "老程面馆(共康六村第二居民区南区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 54,
@@ -3213,7 +3681,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L1FUXITF",
     "poi_name": "永记老上海葱油饼",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 55,
@@ -3239,7 +3709,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JRXU7EQG",
     "poi_name": "粗茶淡饭(泰富商业广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 78
+    "poi_distance": 78,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 56,
@@ -3264,7 +3736,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IDDDAN2V",
     "poi_name": "小石桥搪瓷面馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 57,
@@ -3291,7 +3765,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LGCST13B",
     "poi_name": "爱肤·美社(车站南路店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 58,
@@ -3317,7 +3793,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKW0UA4",
     "poi_name": "阿胖包子店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 59,
@@ -3343,7 +3821,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGP7PEE",
     "poi_name": "心乐面馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 60,
@@ -3372,7 +3852,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155QHHT",
     "poi_name": "顺丰面馆(打浦店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 61,
@@ -3401,7 +3883,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFM15BO4",
     "poi_name": "大场特色名小吃小吴羊肉馆(场中路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 36
+    "poi_distance": 36,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 62,
@@ -3429,7 +3913,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K2OU8SUM",
     "poi_name": "何老板馄饨馆(临汾路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 6
+    "poi_distance": 6,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 63,
@@ -3456,7 +3942,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFZNU4N",
     "poi_name": "华梅饭店(菊泉小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 221
+    "poi_distance": 221,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 64,
@@ -3483,7 +3971,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFJXRLGR",
     "poi_name": "周记人家(友谊支路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 65,
@@ -3508,7 +3998,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MR978WF5",
     "poi_name": "顺客福",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 66,
@@ -3534,7 +4026,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156FVT4",
     "poi_name": "小陶面馆(慎成里店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 67,
@@ -3560,7 +4054,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MBTDC3CI",
     "poi_name": "文龙生煎(曲沃路菜市场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 68,
@@ -3586,7 +4082,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GKKSWKHT",
     "poi_name": "小管面馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 69,
@@ -3613,7 +4111,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155LXHA",
     "poi_name": "美新点心店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 70,
@@ -3640,7 +4140,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG3UA0B",
     "poi_name": "喜客来(上海宝山区)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 71,
@@ -3665,7 +4167,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LBC74C6Y",
     "poi_name": "宏斌歺饮店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 18
+    "poi_distance": 18,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 72,
@@ -3692,7 +4196,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKRLTB4",
     "poi_name": "迎扬春茶社(闻喜路1110弄小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 73,
@@ -3719,7 +4225,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFF9ZPGT",
     "poi_name": "温州海鲜黄牛馆(天目中路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 74,
@@ -3745,7 +4253,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKRQ1JY",
     "poi_name": "清江佬海鲜面(汶水路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 75,
@@ -3771,7 +4281,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGO385J",
     "poi_name": "好面道大肠面(明日星城店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 76,
@@ -3797,7 +4309,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHXPY5K",
     "poi_name": "高老庄绿色传奇(菊联店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 77,
@@ -3824,7 +4338,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156Y6J1",
     "poi_name": "陈记飘香阁(集贤路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 78,
@@ -3850,7 +4366,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KRZMDG4N",
     "poi_name": "海博红烧牛肉面(南车站路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 79,
@@ -3875,7 +4393,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IUDAGZA8",
     "poi_name": "西康美食(兰州拉面)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 80,
@@ -3900,7 +4420,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156YMOJ",
     "poi_name": "光头生煎",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 81,
@@ -3929,7 +4451,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFICRS03",
     "poi_name": "珍华面店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 82,
@@ -3955,7 +4479,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HDGHP2XM",
     "poi_name": "古徽州馄饨店(溧阳华府店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 83,
@@ -3980,7 +4506,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HD0C137D",
     "poi_name": "老上海大包(四川北路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 84,
@@ -4007,7 +4535,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFF62BZ4",
     "poi_name": "顶巧鸡汤馄饨 旗舰店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 85,
@@ -4034,7 +4564,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1DSP6F7",
     "poi_name": "新记烧鹅王",
     "poi_match_type": "exact_shop",
-    "poi_distance": 86
+    "poi_distance": 86,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 86,
@@ -4063,7 +4595,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I25G9504",
     "poi_name": "鲁达面馆本帮风味(共康东路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 87,
@@ -4089,7 +4623,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFF47SX5",
     "poi_name": "长寿粗面馆(殷高西路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 88,
@@ -4116,7 +4652,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1TA860U",
     "poi_name": "黄阿姨锅贴大王",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 89,
@@ -4142,7 +4680,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IAJR2KST",
     "poi_name": "酥满溢绿豆饼(延新小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 90,
@@ -4169,7 +4709,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00154N6I2",
     "poi_name": "康惠饮食",
     "poi_match_type": "exact_shop",
-    "poi_distance": 7
+    "poi_distance": 7,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 91,
@@ -4197,7 +4739,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155QXA2",
     "poi_name": "良鹰美食(共和新路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 92,
@@ -4226,7 +4770,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1TOIP9D",
     "poi_name": "老八样面馆(北康路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 93,
@@ -4253,7 +4799,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155KDPP",
     "poi_name": "阿峰面馆(广灵四路)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 94,
@@ -4277,7 +4825,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00154YSJT",
     "poi_name": "宝泰面馆(只此一家别无分店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 95,
@@ -4304,7 +4854,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001517F14",
     "poi_name": "香厨家常菜餐厅(通河路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 96,
@@ -4331,7 +4883,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K6C98KNH",
     "poi_name": "老李昆山巴城精品大闸蟹专卖店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 97,
@@ -4357,7 +4911,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155D04Q",
     "poi_name": "富城拉面馆(友谊路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 98,
@@ -4385,7 +4941,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00154NT5R",
     "poi_name": "上海为民商行清真饭店(南大路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 99,
@@ -4410,7 +4968,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG74M3H",
     "poi_name": "良排面馆(共康路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 100,
@@ -4437,7 +4997,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L2UZEMFZ",
     "poi_name": "馥味斋馄饨",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 101,
@@ -4465,7 +5027,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00154581C",
     "poi_name": "上海一心斋",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 102,
@@ -4489,7 +5053,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0ID77PDPC",
     "poi_name": "清美豆制品(共富路店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 7
+    "poi_distance": 7,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 103,
@@ -4514,7 +5080,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFI28H69",
     "poi_name": "达美乐比萨(浦三路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 104,
@@ -4539,7 +5107,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MULUUCBJ",
     "poi_name": "蒋关良咸菜肉丝面(赤峰路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 105,
@@ -4568,7 +5138,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001513C8C",
     "poi_name": "凤记老板娘锅贴(通河路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 3
+    "poi_distance": 3,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 106,
@@ -4594,7 +5166,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155QPHW",
     "poi_name": "杨行市集",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 107,
@@ -4620,7 +5194,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGEX952",
     "poi_name": "刘行大块头羊肉",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 108,
@@ -4645,7 +5221,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFJ6WPHR",
     "poi_name": "设计书台湾牛肉面(盘古路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 109,
@@ -4672,7 +5250,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0015596V4",
     "poi_name": "翠花娘家东北菜",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 110,
@@ -4699,7 +5279,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155M162",
     "poi_name": "真如羊肉馆(寺前街)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 111,
@@ -4724,7 +5306,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HRAALXK8",
     "poi_name": "山东菜馆(嘉骏香山苑店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 6
+    "poi_distance": 6,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 112,
@@ -4751,7 +5335,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GUUS16QJ",
     "poi_name": "海福多共富海鲜面馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 113,
@@ -4778,7 +5364,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JG4HCZSR",
     "poi_name": "周口正宗邓城猪蹄",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 114,
@@ -4805,7 +5393,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001541FB2",
     "poi_name": "草庐面馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 12
+    "poi_distance": 12,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 115,
@@ -4831,7 +5421,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFPM3K1",
     "poi_name": "220辣肉面馆(争强饮食店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 116,
@@ -4858,7 +5450,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155L2XL",
     "poi_name": "上海泰晤士西餐有限责任公司",
     "poi_match_type": "exact_shop",
-    "poi_distance": 3
+    "poi_distance": 3,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 117,
@@ -4884,7 +5478,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFDNVZK",
     "poi_name": "上海小吃生煎小笼馆(顾荻路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 118,
@@ -4911,7 +5507,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0J1YUKQN7",
     "poi_name": "福晋馄饨(虎林路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 119,
@@ -4938,7 +5536,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M6S74Z1I",
     "poi_name": "龙燕楼三岛菜",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 120,
@@ -4964,7 +5564,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFJCSZC1",
     "poi_name": "顾家牛肉汤馆(呼玛路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 121,
@@ -4990,7 +5592,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156ZLI8",
     "poi_name": "泗塘浴室",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 4
+    "poi_distance": 4,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 122,
@@ -5014,7 +5618,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M6MRVX7Q",
     "poi_name": "九六年爆鱼(泗塘美食广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 123,
@@ -5040,7 +5646,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HD1M24IY",
     "poi_name": "南京汤包馆(呼玛路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 124,
@@ -5065,7 +5673,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L3GUHBRJ",
     "poi_name": "清乾江无锡小笼",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 125,
@@ -5090,7 +5700,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFM1NABW",
     "poi_name": "王二甩老木子鸡",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 126,
@@ -5117,7 +5729,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHU9BJK",
     "poi_name": "袁氏糕点",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 127,
@@ -5142,7 +5756,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFV90OE",
     "poi_name": "华荣饮食店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 128,
@@ -5168,7 +5784,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFZ63VV",
     "poi_name": "山东单县羊肉汤馆(野桥生鲜百货店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 129,
@@ -5195,7 +5813,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JK97BZDH",
     "poi_name": "德兴馆(长阳路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 130,
@@ -5222,7 +5842,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156PF3D",
     "poi_name": "火麒麟面馆(新二路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 131,
@@ -5250,7 +5872,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KRR5WGH2",
     "poi_name": "御香斋烤鸭店(延吉西路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 61
+    "poi_distance": 61,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 132,
@@ -5277,7 +5901,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHEAQKA",
     "poi_name": "凤禄食府(凤城六村店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 1
+    "poi_distance": 1,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 133,
@@ -5304,7 +5930,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JAKGH4BW",
     "poi_name": "市吉饮食店(凯阳公寓店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 134,
@@ -5328,7 +5956,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG1PSXZ",
     "poi_name": "徐记生煎(共康店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 135,
@@ -5355,7 +5985,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GK1BV41P",
     "poi_name": "长春大众面店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 136,
@@ -5381,7 +6013,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KKL7ECZ8",
     "poi_name": "苏州藏书老沈羊肉馆(新凤城店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 3
+    "poi_distance": 3,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 137,
@@ -5407,7 +6041,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFF4VQ3L",
     "poi_name": "正宗淮南牛肉粉丝汤",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 138,
@@ -5434,7 +6070,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JDYHZHQS",
     "poi_name": "雅俗香酥鸡",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 139,
@@ -5458,7 +6096,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGYU7Y6",
     "poi_name": "光头羊肉汤.烧烤(平凉路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 140,
@@ -5485,7 +6125,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHWJNWM",
     "poi_name": "长征烤鸭",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 141,
@@ -5512,7 +6154,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIR725Y",
     "poi_name": "小陆子菜饭面店馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 142,
@@ -5539,7 +6183,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I3VDFH55",
     "poi_name": "118面馆(延吉四村小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 143,
@@ -5566,7 +6212,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HRBSWC4I",
     "poi_name": "永良面道(绿地滨江中央广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 144,
@@ -5591,7 +6239,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IATX5I3D",
     "poi_name": "水丰路鸡蛋饼(延吉东路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 145,
@@ -5619,7 +6269,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0J01M1Y1R",
     "poi_name": "方阿姨面馆(凤城二村小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 146,
@@ -5645,7 +6297,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0J2PZ2EI2",
     "poi_name": "小无锡面馆(明园村小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 147,
@@ -5670,7 +6324,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156EQEZ",
     "poi_name": "晶牌烤鸭(延吉东路557弄小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 148,
@@ -5694,7 +6350,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0H1KZZJVC",
     "poi_name": "阿年锅贴(复旦软件园店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 149,
@@ -5721,7 +6379,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001513164",
     "poi_name": "强强熟食店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 150,
@@ -5748,7 +6408,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG94DEU",
     "poi_name": "翔辰照相馆·图文制作打印",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 8
+    "poi_distance": 8,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 151,
@@ -5775,7 +6437,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001537C6D",
     "poi_name": "红辣椒拉面馆(闻喜路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 152,
@@ -5799,7 +6463,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGWHMFY",
     "poi_name": "鳗重(四明别墅576弄店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 153,
@@ -5826,7 +6492,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MAL77K2E",
     "poi_name": "东方华宴(共和新路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 35
+    "poi_distance": 35,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 154,
@@ -5853,7 +6521,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LK4LXVTA",
     "poi_name": "大巴扎特色餐厅",
     "poi_match_type": "exact_shop",
-    "poi_distance": 9
+    "poi_distance": 9,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 155,
@@ -5879,7 +6549,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00152DA56",
     "poi_name": "天池拉面(延吉东路557弄小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 156,
@@ -5903,7 +6575,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0G26MJVZS",
     "poi_name": "水丰锅贴(延吉东路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 157,
@@ -5930,7 +6604,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156RS7A",
     "poi_name": "月圆火锅·上海热气羊肉·烧烤(金陵东路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 158,
@@ -5957,7 +6633,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG69LVF",
     "poi_name": "阳春面馆(控江路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 159,
@@ -5983,7 +6661,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GUJ1SPC1",
     "poi_name": "上海阿姨馄饨面馆(凤城路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 160,
@@ -6010,7 +6690,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JBBKWOCQ",
     "poi_name": "吴淞老街砂锅馄饨店(淞滨路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 161,
@@ -6038,7 +6720,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00157I7IQ",
     "poi_name": "脆鳝面馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 162,
@@ -6065,7 +6749,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00152DDE4",
     "poi_name": "新兴餐厅(双阳路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 163,
@@ -6092,7 +6778,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHTZUNN",
     "poi_name": "苏汤面馆(呼玛路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 164,
@@ -6119,7 +6807,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGTHKKN",
     "poi_name": "金朋阁特色家常菜",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 165,
@@ -6145,7 +6835,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1TB18G1",
     "poi_name": "广东六六肠粉沙姜鸡店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 4
+    "poi_distance": 4,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 166,
@@ -6173,7 +6865,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KU5DNTMF",
     "poi_name": "合兴馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 167,
@@ -6202,7 +6896,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HASS7NEV",
     "poi_name": "虾乐园龙虾·烧烤夜宵(阳曲路总店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 168,
@@ -6229,7 +6925,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JBGCL4JR",
     "poi_name": "萨莉亚意式餐厅(宝山花园城店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 169,
@@ -6256,7 +6954,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1UX4JWN",
     "poi_name": "谧蜜BISTRO 577",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 170,
@@ -6283,7 +6983,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JUKH4XJ6",
     "poi_name": "亲亲长沙米粉(新福康里店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 171,
@@ -6308,7 +7010,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFLJX7J",
     "poi_name": "麦汇红烧牛肉面",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 172,
@@ -6334,7 +7038,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGILFO1",
     "poi_name": "好饪珍煲仔饭(北京西路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 173,
@@ -6360,7 +7066,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001557BE6",
     "poi_name": "进明饮食店(淞南五村店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 174,
@@ -6387,7 +7095,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KDPR5YKJ",
     "poi_name": "红旗羊肉(涵青路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 175,
@@ -6414,7 +7124,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156PDJN",
     "poi_name": "呼玛购物中心",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 176,
@@ -6441,7 +7153,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K6GZ2D3G",
     "poi_name": "三明沙县小吃旗舰店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 177,
@@ -6468,7 +7182,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JRO42SCW",
     "poi_name": "湘御原味湘菜长沙米粉",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 178,
@@ -6495,7 +7211,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156P9MH",
     "poi_name": "鼎圣园糕团(黄兴路1031号店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 179,
@@ -6522,7 +7240,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00157HXV9",
     "poi_name": "上海市宝山区忠层小吃",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 180,
@@ -6549,7 +7269,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155CW54",
     "poi_name": "阿大特色面馆(暂停营业)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 181,
@@ -6576,7 +7298,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFLF5SI5",
     "poi_name": "全启和美食(延宁小区延长路265弄店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 182,
@@ -6603,7 +7327,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155GGBT",
     "poi_name": "潞安酒店(宁国路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 183,
@@ -6630,7 +7356,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IAVXR34B",
     "poi_name": "小张馄饨店(控江五村小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 184,
@@ -6657,7 +7385,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFA1QHL",
     "poi_name": "阿麟馄饨(延新小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 185,
@@ -6683,7 +7413,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IR0AUOT5",
     "poi_name": "申梦•上荷(延吉中路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 90
+    "poi_distance": 90,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 186,
@@ -6711,7 +7443,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JUOOEXQ2",
     "poi_name": "小满手工粉(凯德·星贸店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 187,
@@ -6738,7 +7472,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HRV7TCH3",
     "poi_name": "祁北酒家(罗安建材家具市场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 188,
@@ -6764,7 +7500,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HKYCXL6W",
     "poi_name": "钱祥宝辣肉面(中国铁建·青秀卓庭店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 189,
@@ -6791,7 +7529,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIPJE2O",
     "poi_name": "高老庄农家菜(禄德嘉苑西区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 3
+    "poi_distance": 3,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 190,
@@ -6816,7 +7556,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFFUJKE",
     "poi_name": "大场羊肉馆(呼玛路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 191,
@@ -6841,7 +7583,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKTCRP5",
     "poi_name": "佳毓面馆(野桥生鲜百货店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 192,
@@ -6868,7 +7612,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKQ12E3",
     "poi_name": "金膳酒家",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 193,
@@ -6895,7 +7641,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155LCRG",
     "poi_name": "南苑菜馆(乐都西路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 194,
@@ -6920,7 +7668,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L1HUXNVD",
     "poi_name": "徐上洪私房面馆(上海松江店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 195,
@@ -6945,7 +7695,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIY35IA",
     "poi_name": "青依面馆(墅沟路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 196,
@@ -6971,7 +7723,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GRPUKXEF",
     "poi_name": "伊祥·敦煌楼(中山北路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 466
+    "poi_distance": 466,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 197,
@@ -6998,7 +7752,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156N4YH",
     "poi_name": "章家菜馆(秋月枫舍1期店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 198,
@@ -7022,7 +7778,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K216RXK0",
     "poi_name": "潘记老面羌饼",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 199,
@@ -7046,7 +7804,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M6NHF1E9",
     "poi_name": "李氏鸡蛋饼(嘉陵菜市场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 200,
@@ -7073,7 +7833,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155IQFX",
     "poi_name": "上海哈尔滨食品厂",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 201,
@@ -7099,7 +7861,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MBT5CG72",
     "poi_name": "元气馄饨酥炸屋",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 202,
@@ -7126,7 +7890,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LR0HMXOR",
     "poi_name": "长兴楼国潮分店(一店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 203,
@@ -7153,7 +7919,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KDOHMAER",
     "poi_name": "本味小笼(三泉路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 17
+    "poi_distance": 17,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 204,
@@ -7179,7 +7947,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFH0VH7C",
     "poi_name": "童记粉店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 205,
@@ -7205,7 +7975,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JK1GI8OM",
     "poi_name": "卢湾面馆(润杨名邸店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 206,
@@ -7232,7 +8004,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00152AA6D",
     "poi_name": "松南饭店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 207,
@@ -7259,7 +8033,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFF4K8K9",
     "poi_name": "外国人排档",
     "poi_match_type": "exact_shop",
-    "poi_distance": 18
+    "poi_distance": 18,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 208,
@@ -7288,7 +8064,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG49ZHQ",
     "poi_name": "上海市宝山区虎林路幼儿园(分园)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 209,
@@ -7315,7 +8093,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KAXCF0QU",
     "poi_name": "好朋友面馆(场北商业广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 210,
@@ -7342,7 +8122,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K2ZL1DFS",
     "poi_name": "阿食云南生烫牛肉米线(上海首店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 211,
@@ -7367,7 +8149,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KKASL98D",
     "poi_name": "网红陈妈妈的店(新场大街店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 212,
@@ -7393,7 +8177,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGWH07O",
     "poi_name": "竹枝豆张记鸡汤豆腐花",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 213,
@@ -7419,7 +8205,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B02001CWFB",
     "poi_name": "维明餐饮店(真宝苑步行街店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 214,
@@ -7446,7 +8234,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0J1BZPPYL",
     "poi_name": "砂锅馄饨(美树铭家店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 1
+    "poi_distance": 1,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 215,
@@ -7473,7 +8263,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155DHBJ",
     "poi_name": "雄华饮食(洞北小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 216,
@@ -7500,7 +8292,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0H1V5RDL5",
     "poi_name": "兰珍馄饨店(平顺路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 217,
@@ -7527,7 +8321,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156GJYW",
     "poi_name": "大富贵酒楼小吃部(长逸路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 218,
@@ -7554,7 +8350,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0015583G4",
     "poi_name": "新隆酒家(罗店古镇店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 219,
@@ -7579,7 +8377,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0KKASL98D",
     "poi_name": "网红陈妈妈的店(新场大街店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 220,
@@ -7603,7 +8403,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0IA34HO8R",
     "poi_name": "王记海棠糕(新场古镇店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 221,
@@ -7628,7 +8430,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JU2CFH8Q",
     "poi_name": "徐阿姨油墩子(新场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 10
+    "poi_distance": 10,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 222,
@@ -7654,7 +8458,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKJ1CGA",
     "poi_name": "昂刺鱼菜饭(新场古镇店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 223,
@@ -7681,7 +8487,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFO7P7Z",
     "poi_name": "沪碟精菜坊",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 224,
@@ -7707,7 +8515,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M2OD12WH",
     "poi_name": "黑龙江炒货(共康路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 225,
@@ -7734,7 +8544,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG8EOL1",
     "poi_name": "汇兴羊肉馆(环镇北路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 226,
@@ -7761,7 +8573,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LD4XQJB6",
     "poi_name": "江西小炒(黄河路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 992
+    "poi_distance": 992,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 227,
@@ -7786,7 +8600,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFG74M3H",
     "poi_name": "良排面馆(共康路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 228,
@@ -7815,7 +8631,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1TOIP9D",
     "poi_name": "老八样面馆(北康路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 229,
@@ -7843,7 +8661,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LRJHHTBK",
     "poi_name": "冯记柳州螺蛳粉",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 230,
@@ -7870,7 +8690,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L29URR5Q",
     "poi_name": "上风饮食店(共江路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 231,
@@ -7897,7 +8719,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGXDRPQ",
     "poi_name": "福海面馆(临汾路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 232,
@@ -7924,7 +8748,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JADSELP0",
     "poi_name": "鸿姐老火锅(共康店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 233,
@@ -7951,7 +8777,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGE2Y2N",
     "poi_name": "小螺莉螺蛳粉",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 234,
@@ -7978,7 +8806,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HGODUAVV",
     "poi_name": "Tony.陳HairStudio(马克思公寓店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 11
+    "poi_distance": 11,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 235,
@@ -8005,7 +8835,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKXLX27",
     "poi_name": "佳宴(东方懿德城店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 236,
@@ -8032,7 +8864,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHPGU88",
     "poi_name": "东太路与南东路交叉口",
     "poi_match_type": "exact_shop",
-    "poi_distance": 62
+    "poi_distance": 62,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 237,
@@ -8058,7 +8892,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0015464EF",
     "poi_name": "老城厢农家菜鸿生面馆(仓场路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 238,
@@ -8085,7 +8921,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155D3QM",
     "poi_name": "鸿运饭店(凤池社区南苑五村店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 239,
@@ -8112,7 +8950,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0G3DS0QYO",
     "poi_name": "徐行蒸糕老解重阳糕",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 240,
@@ -8138,7 +8978,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LK5RUOSG",
     "poi_name": "缙云烧饼三泉路",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 241,
@@ -8163,7 +9005,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFLJX7J",
     "poi_name": "麦汇红烧牛肉面",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 242,
@@ -8190,7 +9034,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00155MA8F",
     "poi_name": "良鹰美食(延长中路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 243,
@@ -8217,7 +9063,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHFDM5Z",
     "poi_name": "重庆鸡公煲(东街休闲广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 244,
@@ -8244,7 +9092,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0JKA7LPGY",
     "poi_name": "沪菁小馆重庆鸡公煲青锅花椒鱼(世华国际广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 245,
@@ -8270,7 +9120,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MA5ROMSC",
     "poi_name": "永丰大锅羊肉汤滋补羊肉烩面",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 246,
@@ -8297,7 +9149,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L1OCOVK1",
     "poi_name": "尧尧羊肉馆(场中路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 247,
@@ -8324,7 +9178,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0J0GG80GH",
     "poi_name": "容欣馄饨面馆(康平小区汾西路815弄店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 248,
@@ -8351,7 +9207,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MRF9U5K9",
     "poi_name": "甬小渔(大华店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 5
+    "poi_distance": 5,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 249,
@@ -8378,7 +9236,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0I1JOKXD5",
     "poi_name": "赣南粉局·江西锅气炒粉(静安漫选店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 250,
@@ -8404,7 +9264,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L66Z8VGP",
     "poi_name": "福和面馆·上海现炒浇头面(松江印象城店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 251,
@@ -8430,7 +9292,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFLJWEB",
     "poi_name": "星火私房菜(可乐路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 252,
@@ -8457,7 +9321,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFI2WKXE",
     "poi_name": "王小姐私厨工作室(安龙路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 253,
@@ -8483,7 +9349,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHECCW6",
     "poi_name": "晓亮理发店",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 162
+    "poi_distance": 162,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 254,
@@ -8509,7 +9377,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFZ8AFD",
     "poi_name": "本地土菜馆:早餐店",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 255,
@@ -8536,7 +9406,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LB7SERC4",
     "poi_name": "老庄张家界土菜(天门山店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 256,
@@ -8562,7 +9434,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156FIKO",
     "poi_name": "东旭大农庄·农家菜(美兰湖店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 257,
@@ -8589,7 +9463,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFIROG68",
     "poi_name": "潮州成·潮汕饮食店(广中路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 258,
@@ -8616,7 +9492,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B001513C8C",
     "poi_name": "凤记老板娘锅贴(通河路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 259,
@@ -8643,7 +9521,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K1V5TDVA",
     "poi_name": "土家酱香饼(兴泉小区店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 47
+    "poi_distance": 47,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 260,
@@ -8670,7 +9550,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFKRLTB4",
     "poi_name": "迎扬春茶社(闻喜路1110弄小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 261,
@@ -8694,7 +9576,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0015583G4",
     "poi_name": "新隆酒家(罗店古镇店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 262,
@@ -8718,7 +9602,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M2JYDVL4",
     "poi_name": "古镇吴阿姨(北郊分店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 263,
@@ -8742,7 +9628,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M3KHNTMV",
     "poi_name": "10750458牛小屯低脂菠萝牛腩饭(宝山区店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 10
+    "poi_distance": 10,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 264,
@@ -8766,7 +9654,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HKLAQ8RJ",
     "poi_name": "筷来烫粉(兰高小区店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 265,
@@ -8793,7 +9683,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFFFUJKE",
     "poi_name": "大场羊肉馆(呼玛路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 266,
@@ -8820,7 +9712,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K2D58IXN",
     "poi_name": "妈妈家·沪味(蒙自东路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 267,
@@ -8847,7 +9741,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HBGRD8KD",
     "poi_name": "恭春茶社(名门茶城购物中心店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 268,
@@ -8874,7 +9770,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFHQ9ZVB",
     "poi_name": "COVA(环贸iapm)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 4
+    "poi_distance": 4,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 269,
@@ -8900,7 +9798,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0LK2SRFT5",
     "poi_name": "晶采轩(恒隆广场店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 270,
@@ -8927,7 +9827,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFLDVE66",
     "poi_name": "陶陶居酒家(新天地店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 271,
@@ -8954,7 +9856,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0L0PL16EE",
     "poi_name": "藏海茶室",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 190
+    "poi_distance": 190,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 272,
@@ -8981,7 +9885,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MDLZHY20",
     "poi_name": "巨鹿路17号2908室",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 7
+    "poi_distance": 7,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 273,
@@ -9008,7 +9914,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00154DFBW",
     "poi_name": "杏花楼(福州路总店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 274,
@@ -9032,7 +9940,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00154KXFG",
     "poi_name": "阿莉餐厅",
     "poi_match_type": "exact_shop",
-    "poi_distance": 16
+    "poi_distance": 16,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 275,
@@ -9056,7 +9966,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0MRA9166Z",
     "poi_name": "重庆九大碗清汤小火锅",
     "poi_match_type": "exact_shop",
-    "poi_distance": 15
+    "poi_distance": 15,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 276,
@@ -9081,7 +9993,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0GKKSWKHT",
     "poi_name": "小管面馆",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 277,
@@ -9107,7 +10021,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B00156FVT4",
     "poi_name": "小陶面馆(慎成里店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 278,
@@ -9132,7 +10048,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0FFGBBSAY",
     "poi_name": "北京西路838弄2号小区",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 29
+    "poi_distance": 29,
+    "rating_tier": 3,
+    "rating_label": "必吃推荐"
   },
   {
     "index": 279,
@@ -9156,7 +10074,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0K1J9R7YX",
     "poi_name": "乐粉(西康路店)",
     "poi_match_type": "exact_shop",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 2,
+    "rating_label": "值得一试"
   },
   {
     "index": 280,
@@ -9181,7 +10101,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0G1X1G1FZ",
     "poi_name": "鲍思红烧牛肉面(吉羊邨店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 8
+    "poi_distance": 8,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 281,
@@ -9206,7 +10128,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0HBYOIIIU",
     "poi_name": "一绪寿喜烧(CP静安店)",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 7
+    "poi_distance": 7,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   },
   {
     "index": 282,
@@ -9230,23 +10154,27 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "poiid": "B0M1UX9XQO",
     "poi_name": "狮艳·香料创意泰餐",
     "poi_match_type": "nearby_poi",
-    "poi_distance": 0
+    "poi_distance": 0,
+    "rating_tier": 1,
+    "rating_label": "褒贬/慎点"
   }
 ];
 
-    const CATEGORY_COLORS = {
-      "面馆": "#d9534f", "馄饨": "#e67e22", "米粉": "#27ae60", "生煎锅贴": "#f39c12",
-      "包子点心": "#d48806", "烧饼": "#fa8c16", "本帮菜": "#c0392b", "江浙菜": "#13c2c2",
-      "川湘菜": "#cf1322", "潮汕粤菜": "#16a085", "潮汕菜": "#16a085", "鲁菜": "#d35400",
-      "西北清真": "#2f54eb", "火锅烧烤": "#eb2f96", "异国料理": "#722ed1", "面包甜品": "#f759ab",
-      "卤味熟食": "#873800", "私厨小馆": "#8e44ad", "快餐小吃": "#597ef7"
+    const TIER_STYLE = {
+      3: { color: "#e53935", radius: 8,   weight: 2,   opacity: 0.95, label: "必吃推荐", cls: "t3" },
+      2: { color: "#f59e0b", radius: 6.5, weight: 1.8, opacity: 0.90, label: "值得一试", cls: "t2" },
+      1: { color: "#94a3b8", radius: 5.5, weight: 1.5, opacity: 0.82, label: "褒贬/慎点", cls: "t1" }
     };
+
+    // 单 Canvas 渲染器：tolerance=10 增加手机端手指点击热区，282 个纯色点 0 DOM 节点 60fps 丝滑缩放
+    const canvasRenderer = L.canvas({ padding: 0.5, tolerance: 10 });
 
     const map = L.map("map", {
       center: [31.28, 121.46],
       zoom: 11,
       zoomControl: true,
-      preferCanvas: true
+      preferCanvas: true,
+      renderer: canvasRenderer
     });
 
     L.tileLayer(
@@ -9255,33 +10183,67 @@ svg.leaflet-image-layer.leaflet-interactive path {
         subdomains: ["1", "2", "3", "4"],
         minZoom: 3,
         maxZoom: 18,
+        keepBuffer: 4,
+        updateWhenZooming: false,
+        updateWhenIdle: true,
         attribution: "&copy; 高德地图 | 原文归属：影曼自留地"
       }
     ).addTo(map);
 
     const markersLayer = L.layerGroup().addTo(map);
     const markerByIndex = new Map();
+    let selectedRing = null;
     let userMarker = null;
-    let userGcj = null; // {lat, lng}
+    let userGcj = null;
 
+    // 统一状态
+    const state = {
+      kw: "",
+      tier: "all",       // all | "3" | "2" | "1"
+      district: "",
+      category: "",
+      sort: "rating",    // rating | newest | distance
+      activeIndex: null,
+      sheetMode: "collapsed" // collapsed | half | full
+    };
+
+    let currentFiltered = [];
+    let renderedCount = 0;
+    const PAGE_SIZE = 40;
+
+    // DOM 引用
     const sidebar = document.getElementById("sidebar");
-    const mobileToggleBtn = document.getElementById("mobileToggleBtn");
-    const locateBtn = document.getElementById("locateBtn");
+    const fabGroup = document.getElementById("fabGroup");
+    const sheetHandle = document.getElementById("sheetHandle");
+    const mSheetCount = document.getElementById("mSheetCount");
+    const mSheetHint = document.getElementById("mSheetHint");
+    const countBadge = document.getElementById("countBadge");
+    const shopListEl = document.getElementById("shopList");
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const districtSelect = document.getElementById("districtSelect");
     const categorySelect = document.getElementById("categorySelect");
+    const sortSelect = document.getElementById("sortSelect");
     const resetBtn = document.getElementById("resetBtn");
-    const focusShanghaiBtn = document.getElementById("focusShanghaiBtn");
-    const focusAllBtn = document.getElementById("focusAllBtn");
-    const shopListEl = document.getElementById("shopList");
-    const countBadge = document.getElementById("countBadge");
+    const mSearchInput = document.getElementById("mSearchInput");
+    const mClearBtn = document.getElementById("mClearBtn");
+    const mFilterToggleBtn = document.getElementById("mFilterToggleBtn");
+    const mFilterPanel = document.getElementById("mFilterPanel");
+    const mDistrictSelect = document.getElementById("mDistrictSelect");
+    const mCategorySelect = document.getElementById("mCategorySelect");
+    const mSortSelect = document.getElementById("mSortSelect");
+    const mResetBtn = document.getElementById("mResetBtn");
+    const mCloseFilterBtn = document.getElementById("mCloseFilterBtn");
+    const locateFab = document.getElementById("locateFab");
+    const shanghaiFab = document.getElementById("shanghaiFab");
+    const allChinaFab = document.getElementById("allChinaFab");
+    const mobileDetailCard = document.getElementById("mobileDetailCard");
+    const mobileDetailBody = document.getElementById("mobileDetailBody");
+    const detailCloseBtn = document.getElementById("detailCloseBtn");
 
-    let activeIndex = null;
-    let currentFiltered = [];
-    let mobileState = "normal"; // normal | collapsed | expanded
+    function isMobile() { return window.innerWidth <= 768; }
 
-    // WGS-84 (手机浏览器 GPS) -> GCJ-02 (高德火星坐标) 转换，消除约 500 米定位偏移
+    // WGS-84 -> GCJ-02 纠偏
     function outOfChina(lng, lat) {
       return lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271;
     }
@@ -9301,120 +10263,39 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
     function wgs84ToGcj02(lng, lat) {
       if (outOfChina(lng, lat)) return { lng, lat };
-      const a = 6378245.0;
-      const ee = 0.00669342162296594323;
+      const a = 6378245.0, ee = 0.00669342162296594323;
       let dLat = transformLat(lng - 105.0, lat - 35.0);
       let dLng = transformLng(lng - 105.0, lat - 35.0);
       const radLat = lat / 180.0 * Math.PI;
-      let magic = Math.sin(radLat);
-      magic = 1 - ee * magic * magic;
+      let magic = 1 - ee * Math.sin(radLat) ** 2;
       const sqrtMagic = Math.sqrt(magic);
       dLat = (dLat * 180.0) / ((a * (1 - ee)) / (magic * sqrtMagic) * Math.PI);
       dLng = (dLng * 180.0) / (a / sqrtMagic * Math.cos(radLat) * Math.PI);
       return { lat: lat + dLat, lng: lng + dLng };
     }
-
     function calcDistanceMeters(lat1, lng1, lat2, lng2) {
-      const R = 6371000;
-      const toRad = d => d * Math.PI / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLng = toRad(lng2 - lng1);
-      const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      const R = 6371000, toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
       return 2 * R * Math.asin(Math.sqrt(a));
     }
-
-    function formatDist(meters) {
-      if (meters == null) return "";
-      return meters < 1000 ? `${Math.round(meters)}m` : `${(meters / 1000).toFixed(1)}km`;
+    function formatDist(m) {
+      if (m == null) return "";
+      return m < 1000 ? `${Math.round(m)}m` : `${(m / 1000).toFixed(1)}km`;
     }
-
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
     function isOutOfShanghai(r) {
       return (r.district && r.district.startsWith("外地")) || (r.city && !r.city.includes("上海"));
     }
-
     function getArticleAgeWarn(pubTimeStr) {
       if (!pubTimeStr) return "";
       const yr = parseInt(pubTimeStr.slice(0, 4), 10);
-      const curYr = new Date().getFullYear();
-      if (!isNaN(yr) && curYr - yr >= 2) {
-        return `<div class="popup-age-warn">⚠️ 该篇发布于 ${yr} 年，餐饮变更较快，出发前建议点高德核实最新营业状态。</div>`;
+      if (!isNaN(yr) && new Date().getFullYear() - yr >= 2) {
+        return `<div class="popup-age-warn">⚠️ 发布于 ${yr} 年，餐饮变更较快，出发前建议点高德核实最新营业状态。</div>`;
       }
       return "";
-    }
-
-    function initFilterOptions() {
-      const shCounts = {};
-      const outCounts = {};
-      const catCounts = {};
-
-      RESTAURANTS.forEach(r => {
-        if (r.district) {
-          if (isOutOfShanghai(r)) outCounts[r.district] = (outCounts[r.district] || 0) + 1;
-          else shCounts[r.district] = (shCounts[r.district] || 0) + 1;
-        }
-        if (r.category) catCounts[r.category] = (catCounts[r.category] || 0) + 1;
-      });
-
-      const shEntries = Object.entries(shCounts).sort((a, b) => b[1] - a[1]);
-      const outEntries = Object.entries(outCounts).sort((a, b) => b[1] - a[1]);
-
-      if (shEntries.length > 0) {
-        const grp1 = document.createElement("optgroup");
-        grp1.label = "上海市各区";
-        shEntries.forEach(([d, c]) => {
-          const opt = document.createElement("option");
-          opt.value = d;
-          opt.textContent = `${d} (${c})`;
-          grp1.appendChild(opt);
-        });
-        districtSelect.appendChild(grp1);
-      }
-
-      if (outEntries.length > 0) {
-        const grp2 = document.createElement("optgroup");
-        const outTotal = outEntries.reduce((s, x) => s + x[1], 0);
-        grp2.label = `外地城市 (${outTotal})`;
-        const allOutOpt = document.createElement("option");
-        allOutOpt.value = "__ALL_OUT__";
-        allOutOpt.textContent = `全部外地店铺 (${outTotal})`;
-        grp2.appendChild(allOutOpt);
-        outEntries.forEach(([d, c]) => {
-          const opt = document.createElement("option");
-          opt.value = d;
-          opt.textContent = `${d} (${c})`;
-          grp2.appendChild(opt);
-        });
-        districtSelect.appendChild(grp2);
-      }
-
-      Object.entries(catCounts)
-        .sort((a, b) => b[1] - a[1])
-        .forEach(([cat, c]) => {
-          const opt = document.createElement("option");
-          opt.value = cat;
-          opt.textContent = `${cat} (${c})`;
-          categorySelect.appendChild(opt);
-        });
-    }
-
-    function createPinIcon(item) {
-      const color = CATEGORY_COLORS[item.category] || "#d9534f";
-      return L.divIcon({
-        className: "",
-        html: `<div class="custom-pin" style="background:${color}"><span>${item.index}</span></div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 28],
-        popupAnchor: [0, -26]
-      });
     }
 
     function openAmapNav(poiid, poiName, lng, lat, shopName) {
@@ -9436,16 +10317,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
         return false;
       }
 
-      let nativeUrl = "";
-      if (hasPoi) {
-        nativeUrl = isIOS
-          ? `iosamap://poi?sourceApplication=mc&source=mc&poiid=${encodeURIComponent(poiid)}&name=${targetName}`
-          : `amapuri://poi/detail?poiname=${targetName}&lat=${lat}&lon=${lng}&poiid=${encodeURIComponent(poiid)}`;
-      } else {
-        nativeUrl = isIOS
-          ? `iosamap://viewMap?sourceApplication=mc&poiname=${targetName}&lat=${lat}&lon=${lng}&dev=0`
-          : `androidamap://viewMap?sourceApplication=mc&poiname=${targetName}&lat=${lat}&lon=${lng}&dev=0`;
-      }
+      const nativeUrl = hasPoi
+        ? (isIOS
+            ? `iosamap://poi?sourceApplication=mc&source=mc&poiid=${encodeURIComponent(poiid)}&name=${targetName}`
+            : `amapuri://poi/detail?poiname=${targetName}&lat=${lat}&lon=${lng}&poiid=${encodeURIComponent(poiid)}`)
+        : (isIOS
+            ? `iosamap://viewMap?sourceApplication=mc&poiname=${targetName}&lat=${lat}&lon=${lng}&dev=0`
+            : `androidamap://viewMap?sourceApplication=mc&poiname=${targetName}&lat=${lat}&lon=${lng}&dev=0`);
 
       let leftPage = false;
       const onHide = () => { leftPage = true; };
@@ -9456,14 +10334,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
       setTimeout(() => {
         document.removeEventListener("visibilitychange", onHide);
         window.removeEventListener("pagehide", onHide);
-        if (!leftPage && !document.hidden) {
-          window.location.href = webUrl;
-        }
+        if (!leftPage && !document.hidden) window.location.href = webUrl;
       }, 1500);
       return false;
     }
 
-    function buildPopupHtml(r) {
+    function buildDetailHtml(r) {
+      const t = TIER_STYLE[r.rating_tier] || TIER_STYLE[2];
       const dishesHtml = (r.dishes || []).length
         ? `<div class="popup-dishes">${r.dishes.map(d => `<span class="dish-tag">🍽️ ${escapeHtml(d)}</span>`).join("")}</div>`
         : "";
@@ -9480,8 +10357,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
         const dTxt = r.poi_distance != null ? `（距原址约 ${r.poi_distance}m）` : "";
         poiRowHtml = `<div class="popup-row" style="color:#0958d9;font-size:11.5px;"><strong>📌 邻近高德地标：</strong>${escapeHtml(r.poi_name || "")}${dTxt}</div>`;
         navBtnLabel = "🧭 导至邻近地标";
-      } else if (r.address_std && r.address_std !== r.address_raw) {
-        poiRowHtml = `<div class="popup-row" style="color:#666;font-size:11.5px;"><strong>🗺️ 高德定位：</strong>${escapeHtml(r.address_std)}</div>`;
       }
 
       const amapUri = r.poiid
@@ -9494,12 +10369,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
       const safeJsName = JSON.stringify(r.name || "").replace(/"/g, "&quot;");
       const distCls = isOutOfShanghai(r) ? "badge-dist out" : "badge-dist";
       const kmBadge = r._distM != null ? `<span class="badge-km">距您 ${formatDist(r._distM)}</span>` : "";
-      const ageWarn = getArticleAgeWarn(r.publish_time);
 
       return `
         <div>
-          <div class="popup-title">${r.index}. ${escapeHtml(r.name)}</div>
+          <div class="popup-title">${escapeHtml(r.name)}</div>
           <div class="popup-meta">
+            <span class="badge-tier ${t.cls}">${t.label}</span>
             <span class="${distCls}">${escapeHtml(r.district)}</span>
             <span class="badge-cat">${escapeHtml(r.category)}</span>
             ${kmBadge}
@@ -9509,8 +10384,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
           ${dishesHtml}
           <div class="popup-eval">💬 ${escapeHtml(r.summary)}</div>
           ${parkingHtml}
-          ${ageWarn}
-          <div class="popup-time">🕒 发布时间：${escapeHtml(r.publish_time)}</div>
+          ${getArticleAgeWarn(r.publish_time)}
+          <div class="popup-time">🕒 探店日期：${escapeHtml((r.publish_time || "").slice(0, 10))}</div>
           <div class="popup-actions">
             <a class="btn-link btn-article" href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer">📄 查看原文</a>
             <a class="btn-link btn-amap" href="${amapUri}" onclick="return openAmapNav(${safePoiId}, ${safePoiName}, ${r.lng ?? 'null'}, ${r.lat ?? 'null'}, ${safeJsName})" target="_blank" rel="noopener noreferrer">${navBtnLabel}</a>
@@ -9519,13 +10394,127 @@ svg.leaflet-image-layer.leaflet-interactive path {
       `;
     }
 
-    function highlightCard(index, scrollIntoView = false) {
-      activeIndex = index;
+    function populateSelects(distEl, catEl) {
+      const shCounts = {}, outCounts = {}, catCounts = {};
+      RESTAURANTS.forEach(r => {
+        if (r.district) {
+          if (isOutOfShanghai(r)) outCounts[r.district] = (outCounts[r.district] || 0) + 1;
+          else shCounts[r.district] = (shCounts[r.district] || 0) + 1;
+        }
+        if (r.category) catCounts[r.category] = (catCounts[r.category] || 0) + 1;
+      });
+
+      const shEntries = Object.entries(shCounts).sort((a, b) => b[1] - a[1]);
+      const outEntries = Object.entries(outCounts).sort((a, b) => b[1] - a[1]);
+
+      if (shEntries.length) {
+        const g1 = document.createElement("optgroup");
+        g1.label = "上海市各区";
+        shEntries.forEach(([d, c]) => {
+          const o = document.createElement("option");
+          o.value = d; o.textContent = `${d} (${c})`;
+          g1.appendChild(o);
+        });
+        distEl.appendChild(g1);
+      }
+      if (outEntries.length) {
+        const g2 = document.createElement("optgroup");
+        const tot = outEntries.reduce((s, x) => s + x[1], 0);
+        g2.label = `外地城市 (${tot})`;
+        const allOut = document.createElement("option");
+        allOut.value = "__ALL_OUT__"; allOut.textContent = `全部外地 (${tot})`;
+        g2.appendChild(allOut);
+        outEntries.forEach(([d, c]) => {
+          const o = document.createElement("option");
+          o.value = d; o.textContent = `${d} (${c})`;
+          g2.appendChild(o);
+        });
+        distEl.appendChild(g2);
+      }
+      Object.entries(catCounts).sort((a, b) => b[1] - a[1]).forEach(([cat, c]) => {
+        const o = document.createElement("option");
+        o.value = cat; o.textContent = `${cat} (${c})`;
+        catEl.appendChild(o);
+      });
+    }
+
+    function setSheetMode(mode) {
+      state.sheetMode = mode;
+      sidebar.classList.remove("m-collapsed", "m-half", "m-full");
+      sidebar.classList.add(`m-${mode}`);
+      fabGroup.classList.remove("sheet-half", "sheet-full");
+      if (mode === "half") fabGroup.classList.add("sheet-half");
+      if (mode === "full") fabGroup.classList.add("sheet-full");
+      mSheetHint.textContent = mode === "collapsed" ? "上滑 / 点击展开列表 ▲" : (mode === "half" ? "继续上滑看全屏 ▲" : "点击收起看地图 ▼");
+    }
+
+    function closeMobileDetail() {
+      mobileDetailCard.classList.remove("open");
+      if (selectedRing) { map.removeLayer(selectedRing); selectedRing = null; }
+    }
+
+    function selectShop(r, fromList = false) {
+      state.activeIndex = r.index;
       document.querySelectorAll(".shop-card").forEach(el => {
-        const isMatch = Number(el.dataset.index) === index;
-        el.classList.toggle("active", isMatch);
-        if (isMatch && scrollIntoView) {
+        const match = Number(el.dataset.index) === r.index;
+        el.classList.toggle("active", match);
+        if (match && !fromList && !isMobile()) {
           el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      const marker = markerByIndex.get(r.index);
+      if (marker) {
+        const ll = marker.getLatLng();
+        const t = TIER_STYLE[r.rating_tier] || TIER_STYLE[2];
+        if (selectedRing) map.removeLayer(selectedRing);
+        selectedRing = L.circleMarker(ll, {
+          renderer: canvasRenderer,
+          radius: t.radius + 6,
+          color: t.color,
+          weight: 3,
+          fillColor: "#ffffff",
+          fillOpacity: 0.35,
+          interactive: false
+        }).addTo(map);
+
+        if (isMobile()) {
+          mFilterPanel.classList.remove("open");
+          setSheetMode("collapsed");
+          mobileDetailBody.innerHTML = buildDetailHtml(r);
+          mobileDetailCard.classList.add("open");
+          map.flyTo([ll.lat - 0.004, ll.lng], Math.max(map.getZoom(), 14), { duration: 0.45 });
+        } else {
+          if (fromList) map.flyTo(ll, Math.max(map.getZoom(), 15), { duration: 0.45 });
+          L.popup({ maxWidth: 335, offset: [0, -6] })
+            .setLatLng(ll)
+            .setContent(buildDetailHtml(r))
+            .openOn(map);
+        }
+      }
+    }
+
+    function syncControlsUI() {
+      searchInput.value = state.kw;
+      mSearchInput.value = state.kw;
+      clearSearchBtn.style.display = state.kw ? "block" : "none";
+      mClearBtn.style.display = state.kw ? "block" : "none";
+      districtSelect.value = state.district;
+      mDistrictSelect.value = state.district;
+      categorySelect.value = state.category;
+      mCategorySelect.value = state.category;
+      sortSelect.value = state.sort;
+      mSortSelect.value = state.sort;
+
+      const fCount = (state.district ? 1 : 0) + (state.category ? 1 : 0) + (state.sort !== "rating" ? 1 : 0);
+      mFilterToggleBtn.textContent = fCount > 0 ? `筛选·${fCount}` : "筛选";
+      mFilterToggleBtn.classList.toggle("has-filter", fCount > 0);
+
+      document.querySelectorAll(".chip[data-tier]").forEach(btn => {
+        const bt = btn.dataset.tier;
+        btn.classList.remove("active", "active-t3", "active-t2", "active-t1");
+        if (bt === state.tier) {
+          btn.classList.add(bt === "all" ? "active" : `active-t${bt}`);
         }
       });
     }
@@ -9533,104 +10522,32 @@ svg.leaflet-image-layer.leaflet-interactive path {
     function fitMapSmart(onlyShanghai = false) {
       const pts = [];
       currentFiltered.forEach(r => {
-        if (r.lat != null && r.lng != null) {
-          if (!onlyShanghai || !isOutOfShanghai(r)) pts.push([r.lat, r.lng]);
+        if (r.lat != null && r.lng != null && (!onlyShanghai || !isOutOfShanghai(r))) {
+          pts.push([r.lat, r.lng]);
         }
       });
-      if (pts.length > 0) {
-        map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 });
-      }
+      if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [36, 36], maxZoom: 15 });
     }
 
-    function render(fitMode = "auto") {
-      const kw = searchInput.value.trim().toLowerCase();
-      const dist = districtSelect.value;
-      const cat = categorySelect.value;
-      clearSearchBtn.style.display = kw ? "block" : "none";
-
-      let filtered = RESTAURANTS.filter(r => {
-        if (dist === "__ALL_OUT__") {
-          if (!isOutOfShanghai(r)) return false;
-        } else if (dist && r.district !== dist) {
-          return false;
-        }
-        if (cat && r.category !== cat) return false;
-        if (kw) {
-          const hay = [
-            r.name, r.city, r.district, r.category,
-            r.address_raw, r.address_std, r.summary, r.parking_tips,
-            ...(r.dishes || [])
-          ].join(" ").toLowerCase();
-          if (!hay.includes(kw)) return false;
-        }
-        return true;
-      });
-
-      if (userGcj) {
-        filtered = filtered.map(r => {
-          const d = (r.lat != null && r.lng != null)
-            ? calcDistanceMeters(userGcj.lat, userGcj.lng, r.lat, r.lng)
-            : null;
-          return Object.assign({}, r, { _distM: d });
-        }).sort((a, b) => (a._distM ?? 1e12) - (b._distM ?? 1e12));
-      }
-
-      currentFiltered = filtered;
-      countBadge.textContent = `${filtered.length} / ${RESTAURANTS.length} 家`;
-
-      markersLayer.clearLayers();
-      markerByIndex.clear();
-      const seenCoordCounts = new Map();
-
-      filtered.forEach(r => {
-        if (r.lat != null && r.lng != null) {
-          const coordKey = `${r.lat.toFixed(5)},${r.lng.toFixed(5)}`;
-          const dupIdx = seenCoordCounts.get(coordKey) || 0;
-          seenCoordCounts.set(coordKey, dupIdx + 1);
-          let plotLat = r.lat;
-          let plotLng = r.lng;
-          if (dupIdx > 0) {
-            const angle = dupIdx * 2.4;
-            plotLat += Math.sin(angle) * 0.00016;
-            plotLng += Math.cos(angle) * 0.00018;
-          }
-          const marker = L.marker([plotLat, plotLng], { icon: createPinIcon(r) });
-          marker.bindPopup(buildPopupHtml(r), { maxWidth: 335 });
-          marker.on("click", () => highlightCard(r.index, true));
-          marker.addTo(markersLayer);
-          markerByIndex.set(r.index, marker);
-        }
-      });
-
-      if (fitMode === "auto") {
-        const hasFilter = Boolean(kw || dist || cat);
-        const hasShanghaiInFiltered = filtered.some(r => !isOutOfShanghai(r) && r.lat != null);
-        fitMapSmart(!hasFilter && hasShanghaiInFiltered);
-      } else if (fitMode === "shanghai") {
-        fitMapSmart(true);
-      } else if (fitMode === "all") {
-        fitMapSmart(false);
-      }
-
-      shopListEl.innerHTML = "";
-      if (filtered.length === 0) {
-        shopListEl.innerHTML = `<div class="empty-tip">没有找到符合筛选条件的店铺，试试清空筛选条件吧～</div>`;
-        return;
-      }
+    function appendListBatch() {
+      const end = Math.min(renderedCount + PAGE_SIZE, currentFiltered.length);
+      if (renderedCount >= end) return;
+      const oldTip = shopListEl.querySelector(".load-more-tip");
+      if (oldTip) oldTip.remove();
 
       const frag = document.createDocumentFragment();
-      filtered.forEach(r => {
+      for (let i = renderedCount; i < end; i++) {
+        const r = currentFiltered[i];
+        const t = TIER_STYLE[r.rating_tier] || TIER_STYLE[2];
         const card = document.createElement("div");
-        card.className = "shop-card" + (r.index === activeIndex ? " active" : "");
+        card.className = "shop-card" + (r.index === state.activeIndex ? " active" : "");
         card.dataset.index = r.index;
-        const dishesHtml = (r.dishes || [])
-          .map(d => `<span class="dish-tag">${escapeHtml(d)}</span>`)
-          .join("");
+        const dishesHtml = (r.dishes || []).map(d => `<span class="dish-tag">${escapeHtml(d)}</span>`).join("");
         const distCls = isOutOfShanghai(r) ? "badge-dist out" : "badge-dist";
         const kmHtml = r._distM != null ? `<span class="badge-km">${formatDist(r._distM)}</span>` : "";
         card.innerHTML = `
           <div class="card-top">
-            <div class="card-title"><span class="card-idx">${r.index}</span>${escapeHtml(r.name)}</div>
+            <div class="card-title"><span class="tier-dot ${t.cls}"></span><span>${escapeHtml(r.name)}</span></div>
             <div class="badges">
               ${kmHtml}
               <span class="${distCls}">${escapeHtml(r.district)}</span>
@@ -9638,91 +10555,238 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
           </div>
           <div class="card-addr">📍 ${escapeHtml(r.address_raw || r.address_std || "")}</div>
-          <div class="card-summary">${escapeHtml(r.summary)}</div>
+          <div class="card-summary ${t.cls}">${escapeHtml(r.summary)}</div>
           <div class="dish-tags">${dishesHtml}</div>
         `;
-        card.addEventListener("click", () => {
-          highlightCard(r.index, false);
-          if (window.innerWidth <= 768 && mobileState === "expanded") {
-            setMobileDrawer("normal");
-          }
-          const marker = markerByIndex.get(r.index);
-          if (marker) {
-            map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 15), { duration: 0.55 });
-            marker.openPopup();
-          }
-        });
+        card.addEventListener("click", () => selectShop(r, true));
         frag.appendChild(card);
-      });
+      }
+      renderedCount = end;
+      if (renderedCount < currentFiltered.length) {
+        const tip = document.createElement("div");
+        tip.className = "load-more-tip";
+        tip.textContent = `已加载 ${renderedCount} / ${currentFiltered.length} 家，继续下滑加载更多...`;
+        frag.appendChild(tip);
+      }
       shopListEl.appendChild(frag);
     }
 
-    function setMobileDrawer(state) {
-      mobileState = state;
-      sidebar.classList.remove("collapsed", "expanded");
-      if (state === "collapsed") {
-        sidebar.classList.add("collapsed");
-        mobileToggleBtn.textContent = "展开列表";
-      } else if (state === "expanded") {
-        sidebar.classList.add("expanded");
-        mobileToggleBtn.textContent = "半屏看图";
-      } else {
-        mobileToggleBtn.textContent = "收起列表";
+    function render(fitMode = "auto") {
+      syncControlsUI();
+      const kwLower = state.kw.trim().toLowerCase();
+
+      let filtered = RESTAURANTS.filter(r => {
+        if (state.tier !== "all" && String(r.rating_tier || 2) !== state.tier) return false;
+        if (state.district === "__ALL_OUT__") {
+          if (!isOutOfShanghai(r)) return false;
+        } else if (state.district && r.district !== state.district) {
+          return false;
+        }
+        if (state.category && r.category !== state.category) return false;
+        if (kwLower) {
+          const hay = [
+            r.name, r.poi_name, r.city, r.district, r.category,
+            r.address_raw, r.address_std, r.summary, r.parking_tips,
+            ...(r.dishes || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(kwLower)) return false;
+        }
+        return true;
+      });
+
+      if (userGcj) {
+        filtered = filtered.map(r => Object.assign({}, r, {
+          _distM: (r.lat != null && r.lng != null) ? calcDistanceMeters(userGcj.lat, userGcj.lng, r.lat, r.lng) : null
+        }));
       }
-      setTimeout(() => map.invalidateSize(), 280);
+
+      if (state.sort === "distance" && userGcj) {
+        filtered.sort((a, b) => (a._distM ?? 1e12) - (b._distM ?? 1e12));
+      } else if (state.sort === "newest") {
+        filtered.sort((a, b) => (b.publish_time || "").localeCompare(a.publish_time || ""));
+      } else {
+        // 默认按口碑分级（必吃3 -> 值得一试2 -> 慎点1），同档按最新发布排序
+        filtered.sort((a, b) => {
+          const td = (b.rating_tier || 2) - (a.rating_tier || 2);
+          if (td !== 0) return td;
+          return (b.publish_time || "").localeCompare(a.publish_time || "");
+        });
+      }
+
+      currentFiltered = filtered;
+      countBadge.textContent = `${filtered.length} / ${RESTAURANTS.length} 家`;
+      mSheetCount.textContent = `共 ${filtered.length} 家探店`;
+
+      // Canvas 标点渲染：先画灰点(1) -> 黄点(2) -> 红点(3)，让必吃推荐永远浮在最上层
+      markersLayer.clearLayers();
+      markerByIndex.clear();
+      if (selectedRing) { map.removeLayer(selectedRing); selectedRing = null; }
+
+      const seenCoordCounts = new Map();
+      const drawOrder = [...filtered].sort((a, b) => (a.rating_tier || 2) - (b.rating_tier || 2));
+
+      drawOrder.forEach(r => {
+        if (r.lat == null || r.lng == null) return;
+        const coordKey = `${r.lat.toFixed(5)},${r.lng.toFixed(5)}`;
+        const dupIdx = seenCoordCounts.get(coordKey) || 0;
+        seenCoordCounts.set(coordKey, dupIdx + 1);
+        let plotLat = r.lat, plotLng = r.lng;
+        if (dupIdx > 0) {
+          const angle = dupIdx * 2.4;
+          plotLat += Math.sin(angle) * 0.00016;
+          plotLng += Math.cos(angle) * 0.00018;
+        }
+        const t = TIER_STYLE[r.rating_tier] || TIER_STYLE[2];
+        const dot = L.circleMarker([plotLat, plotLng], {
+          renderer: canvasRenderer,
+          radius: t.radius,
+          fillColor: t.color,
+          fillOpacity: t.opacity,
+          color: "#ffffff",
+          weight: t.weight
+        });
+        dot.on("click", e => {
+          L.DomEvent.stopPropagation(e);
+          selectShop(r, false);
+        });
+        dot.addTo(markersLayer);
+        markerByIndex.set(r.index, dot);
+      });
+
+      if (fitMode === "auto") {
+        const hasFilter = Boolean(kwLower || state.district || state.category || state.tier !== "all");
+        const hasSH = filtered.some(r => !isOutOfShanghai(r) && r.lat != null);
+        fitMapSmart(!hasFilter && hasSH);
+      } else if (fitMode === "shanghai") {
+        fitMapSmart(true);
+      } else if (fitMode === "all") {
+        fitMapSmart(false);
+      }
+
+      // 分批渲染列表
+      shopListEl.innerHTML = "";
+      shopListEl.scrollTop = 0;
+      renderedCount = 0;
+      if (filtered.length === 0) {
+        shopListEl.innerHTML = `<div class="empty-tip">没有找到符合条件的店铺，试试重置筛选～</div>`;
+      } else {
+        appendListBatch();
+      }
     }
 
-    mobileToggleBtn.addEventListener("click", () => {
-      if (mobileState === "normal") setMobileDrawer("collapsed");
-      else if (mobileState === "collapsed") setMobileDrawer("expanded");
-      else setMobileDrawer("normal");
-    });
-
-    locateBtn.addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        alert("当前浏览器不支持地理定位");
-        return;
-      }
-      locateBtn.textContent = "⏳ 定位中...";
+    function requestLocationAndSort() {
+      if (!navigator.geolocation) { alert("当前浏览器不支持地理定位"); return; }
+      locateFab.textContent = "⏳";
       navigator.geolocation.getCurrentPosition(
         pos => {
           userGcj = wgs84ToGcj02(pos.coords.longitude, pos.coords.latitude);
-          locateBtn.classList.add("active");
-          locateBtn.textContent = "📍 已按距离排序";
+          locateFab.textContent = "📍";
+          locateFab.classList.add("active");
+          state.sort = "distance";
           if (userMarker) map.removeLayer(userMarker);
           userMarker = L.marker([userGcj.lat, userGcj.lng], {
-            icon: L.divIcon({ className: "", html: `<div class="me-dot"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] })
-          }).addTo(map).bindPopup("📍 您的当前位置");
+            icon: L.divIcon({ className: "", html: `<div class="me-dot"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] })
+          }).addTo(map);
           render("none");
-          map.flyTo([userGcj.lat, userGcj.lng], 14, { duration: 0.7 });
+          map.flyTo([userGcj.lat, userGcj.lng], 14, { duration: 0.6 });
         },
         err => {
-          locateBtn.textContent = "📍 离我最近";
-          alert("无法获取定位（若在本地文件或非 HTTPS 环境下，部分手机浏览器会限制定位权限）：" + err.message);
+          locateFab.textContent = "📍";
+          alert("无法获取定位：" + err.message);
         },
         { enableHighAccuracy: true, timeout: 10000 }
       );
+    }
+
+    // 防抖搜索
+    let searchTimer = null;
+    function onSearchChange(val) {
+      state.kw = val;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => render("auto"), 150);
+    }
+
+    searchInput.addEventListener("input", e => onSearchChange(e.target.value));
+    mSearchInput.addEventListener("input", e => onSearchChange(e.target.value));
+    clearSearchBtn.addEventListener("click", () => { state.kw = ""; render("auto"); });
+    mClearBtn.addEventListener("click", () => { state.kw = ""; render("auto"); });
+
+    document.querySelectorAll(".chip[data-tier], .legend-item[data-tier]").forEach(el => {
+      el.addEventListener("click", () => {
+        const t = el.dataset.tier;
+        state.tier = (el.classList.contains("legend-item") && state.tier === t) ? "all" : t;
+        render("auto");
+      });
     });
 
-    searchInput.addEventListener("input", () => render("auto"));
-    clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; render("auto"); });
-    districtSelect.addEventListener("change", () => render("auto"));
-    categorySelect.addEventListener("change", () => render("auto"));
-    resetBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      districtSelect.value = "";
-      categorySelect.value = "";
-      activeIndex = null;
+    function onDistChange(v) { state.district = v; render("auto"); }
+    function onCatChange(v) { state.category = v; render("auto"); }
+    function onSortChange(v) {
+      if (v === "distance" && !userGcj) { requestLocationAndSort(); return; }
+      state.sort = v;
+      render("none");
+    }
+
+    districtSelect.addEventListener("change", e => onDistChange(e.target.value));
+    mDistrictSelect.addEventListener("change", e => onDistChange(e.target.value));
+    categorySelect.addEventListener("change", e => onCatChange(e.target.value));
+    mCategorySelect.addEventListener("change", e => onCatChange(e.target.value));
+    sortSelect.addEventListener("change", e => onSortChange(e.target.value));
+    mSortSelect.addEventListener("change", e => onSortChange(e.target.value));
+
+    function resetAll() {
+      state.kw = ""; state.tier = "all"; state.district = ""; state.category = ""; state.sort = "rating"; state.activeIndex = null;
       userGcj = null;
-      locateBtn.classList.remove("active");
-      locateBtn.textContent = "📍 离我最近";
+      locateFab.classList.remove("active");
       if (userMarker) { map.removeLayer(userMarker); userMarker = null; }
+      closeMobileDetail();
+      mFilterPanel.classList.remove("open");
       render("auto");
-    });
-    focusShanghaiBtn.addEventListener("click", () => fitMapSmart(true));
-    focusAllBtn.addEventListener("click", () => fitMapSmart(false));
+    }
+    resetBtn.addEventListener("click", resetAll);
+    mResetBtn.addEventListener("click", resetAll);
 
-    initFilterOptions();
+    mFilterToggleBtn.addEventListener("click", () => mFilterPanel.classList.toggle("open"));
+    mCloseFilterBtn.addEventListener("click", () => mFilterPanel.classList.remove("open"));
+    detailCloseBtn.addEventListener("click", closeMobileDetail);
+    map.on("click", () => {
+      if (isMobile()) {
+        closeMobileDetail();
+        mFilterPanel.classList.remove("open");
+      }
+    });
+
+    locateFab.addEventListener("click", requestLocationAndSort);
+    shanghaiFab.addEventListener("click", () => fitMapSmart(true));
+    allChinaFab.addEventListener("click", () => fitMapSmart(false));
+
+    // 滚动触底分批加载列表
+    shopListEl.addEventListener("scroll", () => {
+      if (shopListEl.scrollTop + shopListEl.clientHeight >= shopListEl.scrollHeight - 160) {
+        appendListBatch();
+      }
+    });
+
+    // 手机端底部抽屉点击 & 上下滑动手势
+    let touchStartY = 0;
+    sheetHandle.addEventListener("touchstart", e => { touchStartY = e.touches[0].clientY; }, { passive: true });
+    sheetHandle.addEventListener("touchend", e => {
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dy) < 18) return;
+      if (dy < 0) {
+        setSheetMode(state.sheetMode === "collapsed" ? "half" : "full");
+      } else {
+        setSheetMode(state.sheetMode === "full" ? "half" : "collapsed");
+      }
+    }, { passive: true });
+    sheetHandle.addEventListener("click", () => {
+      if (state.sheetMode === "collapsed") setSheetMode("half");
+      else if (state.sheetMode === "half") setSheetMode("full");
+      else setSheetMode("collapsed");
+    });
+
+    populateSelects(districtSelect, categorySelect);
+    populateSelects(mDistrictSelect, mCategorySelect);
     render("auto");
   </script>
 </body>
